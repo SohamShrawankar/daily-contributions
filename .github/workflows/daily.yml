@@ -1,0 +1,28 @@
+name: Daily Contribution
+
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update activity file
+        run: |
+          date -u >> activity.txt
+
+      - name: Commit and push
+        run: |
+          git config user.name "SohamShrawankar"
+          git config user.email "sohamshrawankar@gmail.com"
+          git add activity.txt
+          git commit -m "Daily automated update"
+          git push
